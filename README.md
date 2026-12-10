@@ -54,7 +54,7 @@ pause
 > **Tip:** Avoid accented or special characters in the folder path (or use `%USERPROFILE%`), as Windows `.bat` files can misread them and fail with *"No such file"*.
 
 ## Result & Notes
-- Keys light up in **Learn** mode following Synthesia, and the song waits for your notes.
+- In **Learn** mode, the keyboard LEDs light up in sync with `Synthesia`, and the song waits until you play the right notes.
 - Buttons and wheels are inactive while the script runs (normal for this HID mode; unplugging and replugging the keyboard restores normal controls on exit).
 - A harmless `MidiIn close port` message from `python-rtmidi` may appear when stopping with `Ctrl+C` on shutdown.
 
