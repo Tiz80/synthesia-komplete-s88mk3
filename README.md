@@ -42,8 +42,8 @@ py -3.12 KompleteSynthesia.py --mode learn --lights-port "loopMIDI Synthesia"
 
 The script reports the key lights port, the keyboard MIDI port, and `HID: KONTROL S88 MK3 HID (S88 MK3, 88 keys)`, then `"Learn mode started!"`.
 
-### Quick launcher (Windows `.bat` shortcut)
-To launch the script with a double-click instead of typing the command every time, create a batch file (for example `Lancer_LEDs.bat` on your Desktop) with the following content, replacing the path with the location of `KompleteSynthesia.py` on your PC:
+### Quick launcher (Windows .bat script)
+To launch the script with a double-click instead of typing the command every time, create a .bat file on your Desktop named **Lancer_LEDs.bat** with the following content, replacing the path with the location of **KompleteSynthesia.py** on your PC:
 
 ```bat
 @echo off
