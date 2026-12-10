@@ -13,7 +13,7 @@
 
 ## Gotchas & Prerequisites
 
-1. **Python 3.14/3.15 fails.** `pip install hidapi` tries to build from source and errors with `"Failed building wheel / needs C++ compiler"`. Installing Python **3.12** side by side fixed it, then installing with the `py` launcher:
+1. **Installing packages under Python 3.14/3.15 failed.** Running `pip install hidapi` tries to build from source and fails with `"Failed building wheel / needs C++ compiler"`. Installing Python **3.12** side by side fixed it, then installing the packages with the `py` launcher:
    ```bat
    py -3.12 -m pip install hidapi python-rtmidi
    ```
