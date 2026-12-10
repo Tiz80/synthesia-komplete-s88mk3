@@ -2,6 +2,8 @@
 
 > Based on my Windows setup post. Many thanks to **@ca9** for the hardware reverse-engineering work, **@pr0jectile** for `KompleteSynthesia.py`, and **Olivier Jacques (`ojacques/SynthesiaKontrol`)** for the original MK1/MK2 reference script (`SynthesiaKontrol.py`, kept in this repository).
 
+![KONTROL S88 MK3 LEDs with Synthesia on Windows](images/s88-mk3-synthesia-leds.jpg)
+
 ## Setup tested
 - **OS:** Windows
 - **Keyboard:** Native Instruments **KONTROL S88 MK3** (set to MIDI 1.0)
