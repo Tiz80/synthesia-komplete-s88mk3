@@ -1,0 +1,59 @@
+# Windows Setup: KONTROL S88 MK3 + Synthesia via `KompleteSynthesia.py`
+
+> Based on my Windows setup post. Many thanks to **@ca9** for the hardware reverse-engineering work, **@pr0jectile** for `KompleteSynthesia.py`, and **Olivier Jacques (`ojacques/SynthesiaKontrol`)** for the original MK1/MK2 reference script (`SynthesiaKontrol.py`, kept in this repository).
+
+## Setup tested
+- **OS:** Windows
+- **Keyboard:** Native Instruments **KONTROL S88 MK3** (set to MIDI 1.0)
+- **Python:** **3.12.8**
+- **Synthesia:** 10.9 (build of December 21, 2022)
+- **Virtual MIDI:** loopMIDI (virtual port named `loopMIDI Synthesia`)
+
+## Gotchas & Prerequisites
+
+1. **Python 3.14/3.15 fails.** `pip install hidapi` tries to build from source and errors with `"Failed building wheel / needs C++ compiler"`. Installing Python **3.12** side by side fixed it, then installing with the `py` launcher:
+   ```bat
+   py -3.12 -m pip install hidapi python-rtmidi
+   ```
+2. **loopMIDI can start with the port muted (red).** Select the port and click *"Mute selected port"* so it turns green. Nothing reaches the script otherwise.
+3. **Close Komplete Kontrol / Native Access** before running the script, and power the keyboard on first.
+
+## Synthesia settings (`Settings > Music Devices`)
+- **Output:** only `loopMIDI Synthesia` has *"Send output to this device"* ticked, with **"Key Lights"** as its use.
+- On the `loopMIDI Synthesia` port, **untick** *Notes*, *Background instrument*, *Percussion*, and *Metronome* (having them enabled causes Synthesia to pile up notes until the sound saturates).
+- Disable output to the KONTROL ports and any leftover loopback ports from earlier tests.
+- **Input:** enable the **KONTROL S88 MK3 MIDI In** only.
+- If *"Finger-based channel"* is not listed, select **"All channels"** — LEDs light up fine.
+- For sound, keep the **Built-in MIDI synthesizer** enabled with *Notes* (the S88 has no built-in speakers).
+
+## Launching
+
+Check the ports first:
+```bat
+py -3.12 KompleteSynthesia.py --list-ports
+```
+
+Then run:
+```bat
+py -3.12 KompleteSynthesia.py --mode learn --lights-port "loopMIDI Synthesia"
+```
+
+The script reports the key lights port, the keyboard MIDI port, and `HID: KONTROL S88 MK3 HID (S88 MK3, 88 keys)`, then `"Learn mode started!"`.
+
+### Quick launcher (`Lancer_LEDs.bat`)
+To avoid retyping, save a `.bat` launcher (for example on the Desktop — adjust the path to where you store `KompleteSynthesia.py`; avoid non-ASCII characters in paths or use `%USERPROFILE%`):
+
+```bat
+@echo off
+py -3.12 "K:\Projets\KompleteSynthesia\KompleteSynthesia.py" --mode learn --lights-port "loopMIDI Synthesia"
+pause
+```
+
+## Result & Notes
+- Keys light up in **Learn** mode following Synthesia, and the song waits for your notes.
+- Buttons and wheels are inactive while the script runs (normal for this HID mode; unplugging and replugging the keyboard restores normal controls on exit).
+- A harmless `MidiIn close port` message from `python-rtmidi` may appear when stopping with `Ctrl+C` on shutdown.
+
+## Files in this repository
+- `KompleteSynthesia.py` — S49 / S61 / S88 MK3 HID + MIDI bridge script (`@pr0jectile`).
+- `SynthesiaKontrol.py` — Original MK1/MK2 reference script (`ojacques/SynthesiaKontrol`).
