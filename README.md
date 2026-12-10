@@ -42,14 +42,16 @@ py -3.12 KompleteSynthesia.py --mode learn --lights-port "loopMIDI Synthesia"
 
 The script reports the key lights port, the keyboard MIDI port, and `HID: KONTROL S88 MK3 HID (S88 MK3, 88 keys)`, then `"Learn mode started!"`.
 
-### Quick launcher (`Lancer_LEDs.bat`)
-To avoid retyping, save a `.bat` launcher (for example on the Desktop — adjust the path to where you store `KompleteSynthesia.py`; avoid non-ASCII characters in paths or use `%USERPROFILE%`):
+### Quick launcher (Windows `.bat` shortcut)
+To launch the script with a double-click instead of typing the command every time, create a batch file (for example `Lancer_LEDs.bat` on your Desktop) with the following content, replacing the path with the location of `KompleteSynthesia.py` on your PC:
 
 ```bat
 @echo off
-py -3.12 "K:\Projets\KompleteSynthesia\KompleteSynthesia.py" --mode learn --lights-port "loopMIDI Synthesia"
+py -3.12 "C:\path\to\KompleteSynthesia.py" --mode learn --lights-port "loopMIDI Synthesia"
 pause
 ```
+
+> **Tip:** Avoid accented or special characters in the folder path (or use `%USERPROFILE%`), as Windows `.bat` files can misread them and fail with *"No such file"*.
 
 ## Result & Notes
 - Keys light up in **Learn** mode following Synthesia, and the song waits for your notes.
