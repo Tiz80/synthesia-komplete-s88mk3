@@ -61,3 +61,7 @@ pause
 ## Files in this repository
 - `KompleteSynthesia.py` — S49 / S61 / S88 MK3 HID + MIDI bridge script (`@pr0jectile`).
 - `SynthesiaKontrol.py` — Original MK1/MK2 reference script (`ojacques/SynthesiaKontrol`).
+
+## Future Improvements (Roadmap)
+- [ ] Display sheet music on the keyboard screen
+- [ ] 
